@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<!-- saved from url=(0044)https://dfms.charusat.ac.in/itue301/ue/SetB/ -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<title>ITUE301:AWDF - Open-Book Practical Examination (CSPIT, CHARUSAT)</title>
+<style>
+  :root{
+    --ink:#000000;
+    --accent:#1c3d5e;   /* single additional color, used for text only */
+    --line:#000000;
+    --linegrey:#666666;
+  }
+  *{box-sizing:border-box;}
+  body{font-family:'Segoe UI',Arial,sans-serif;color:var(--ink);max-width:960px;margin:0 auto;padding:24px;line-height:1.55;background:#fff;}
+  h1,h2,h3,h4{color:var(--accent);}
+  .cover{text-align:center;border:2px solid var(--ink);padding:15px 20px;}
+  .cover .uni{font-size:13px;letter-spacing:1px;color:var(--ink);text-transform:uppercase;}
+  .cover .inst{font-size:22px;font-weight:700;margin:4px 0 2px;color:var(--accent);}
+  .cover .dept{font-size:14px;color:var(--ink);}
+  .cover h1{font-size:20px;margin:10px 0 4px;}
+  .cover .sub{font-size:15px;color:var(--ink);}
+  table{width:100%;border-collapse:collapse;margin:12px 0;font-size:13.5px;}
+  th,td{border:1px solid var(--ink);padding:7px 10px;text-align:left;vertical-align:top;}
+  th{font-weight:700;color:var(--accent);}
+  .meta-table td:first-child{width:220px;font-weight:600;}
+  .marks{float:right;border:1px solid var(--ink);font-weight:700;padding:2px 10px;font-size:13px;}
+  .task{border:1px solid var(--ink);border-left:4px solid var(--accent);padding:14px 16px;margin:16px 0;}
+  .task h3{margin:0 0 10px;font-size:15.5px;color:var(--accent);}
+  .task p{margin:6px 0;font-size:13.5px;}
+  .task .map{font-size:12px;font-style:italic;margin:-4px 0 8px;}
+  .hint{border-left:3px solid var(--accent);padding:8px 12px;font-size:12.5px;margin-top:10px;}
+  .hint b{color:var(--accent);}
+  .req-list{margin:10px 0;padding-left:0;list-style:none;}
+  .req-list li{padding:4px 0 4px 22px;position:relative;font-size:13.5px;}
+  .req-list li:before{content:"–";position:absolute;left:0;font-weight:700;color:var(--accent);}
+  .scen-box{border:1px solid var(--ink);padding:14px 16px;margin:10px 0;font-size:13.8px;}
+  .pillrow span{display:inline-block;margin:3px 8px 3px 0;padding:2px 10px;font-size:12px;border:1px solid var(--ink);}
+  .set-title{border:2px solid var(--ink);border-left:6px solid var(--accent);padding:10px 16px;margin-bottom:6px;}
+  .set-title h2{margin:0;font-size:18px;color:var(--accent);}
+  .set-title .code{font-size:12px;color:var(--ink);}
+  .note{font-size:12px;color:var(--ink);font-style:italic;}
+  .submit-box{border:1px solid var(--ink);padding:10px 14px;font-size:13px;margin-top:8px;}
+  .submit-box b{color:var(--accent);}
+  code{font-family:Consolas,'Courier New',monospace;font-size:12.6px;}
+  @media print{
+    body{max-width:100%;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ COVER PAGE ============ -->
+<div class="cover">
+  <div class="inst">Charotar University of Science and Technology, CHARUSAT</div>
+  <div class="inst">Chandubhai S. Patel Institute of Technology (CSPIT)</div>
+  <div class="inst">Devang Patel Institute of Advance Technology and Research (DEPSTAR)</div>
+  <div class="dept">Information Technology / Computer Engineering / Computer Science &amp; Engineering / Artificial Intelligence and Machine Learning</div>
+  <h1>ITUE301: Advanced Web Development Frameworks</h1>
+  <div class="sub">Open-Book Practical Examination &nbsp;|&nbsp; B.Tech. Semester 5 &nbsp;|&nbsp; AY 2026-27</div>
+</div>
+
+<table class="meta-table">
+  <tbody><tr><td>Date</td><td>08/12/2026</td></tr>
+  <tr><td>Branch</td><td>CE / CSE / IT / AIML</td></tr>
+  <tr><td>Duration</td><td>3 Hours</td></tr>
+  <tr><td>Total Marks</td><td>20 Marks (4 Marks × 5 Tasks)</td></tr>
+  <tr><td>Syllabus Coverage</td><td>Units 1–4 (Frontend &amp; Component Architecture, Frontend Engineering, Backend Architecture &amp; Data Engineering, Scalable Web Systems) · Practicals 1–10</td></tr>
+  <tr><td>Tech Stack</td><td>React (Vite) + Express.js + MongoDB with Mongoose · <code>jsonwebtoken</code>, <code>bcrypt</code>, <code>node-cache</code>, Node.js <code>events</code></td></tr>
+  <tr><td>Internet</td><td>Permitted for official documentation, MDN, Stack Overflow reference.</td></tr>
+  <tr><td>AI Tools</td><td>Permitted: ChatGPT, GitHub Copilot, Claude, Gemini, etc. may be used. Students must be able to explain every line of submitted code during viva.</td></tr>
+  <tr><td>Code Sharing</td><td>Strictly prohibited: identical submissions across students will be awarded zero.</td></tr>
+</tbody></table>
+
+<h3>General Instructions</h3>
+<ol style="font-size:13.5px;">
+  <li>Read the complete question paper before starting implementation. Plan your folder structure first.</li>
+  <li>Attempt all five tasks in your allotted set. Partial implementation earns partial marks: do not leave any task blank.</li>
+  <li>Use React for frontend tasks, Express.js for backend tasks, and MongoDB with Mongoose for database tasks. No other database is permitted.</li>
+  <li>GitHub repository must be public and named exactly: <code>itue301-exam-[roll-number]-[batch]</code> (e.g. <code>itue301-exam-24it045-A</code>).</li>
+  <li>Use a <code>.env</code> file for <code>MONGO_URI</code>, <code>JWT_SECRET</code> and <code>PORT</code>. Do not hardcode credentials. Commit a <code>.env.example</code>; never commit the real <code>.env</code>.</li>
+  <li>Backend must start with <code>node server.js</code> or <code>npm start</code>. Document this in <code>README.md</code>.</li>
+  <li>AI code-generation tools are permitted for this exam (see AI Tools row above). Regardless of how the code was produced, you must be able to explain it in viva: code you cannot explain will be marked zero for that task.</li>
+  <li>Sharing code with another student is strictly prohibited. Copying another student's code results in a zero for both students.</li>
+  <li>Include a <code>README.md</code> with project name, frontend/backend run instructions, MongoDB setup steps, and the measurement tables and analysis asked for in Tasks 2, 3 and 5.</li>
+  <li>Final submission must include <b>both</b> of the following before the examination window closes: (a) your public GitHub repository link together with the final commit SHA, and (b) the PDF report named as specified in your set. Submit both via the Google Form shared by faculty. Late submissions lose 1 mark per 5 minutes beyond a 5-minute grace period.</li>
+</ol>
+
+<!-- ================= SET B ================= -->
+<div class="setpage" id="setB">
+  <div class="set-title"><h2>SET B: MediSlot Clinic Appointment Booking System</h2><div class="code">ITUE301 · Open-Book Practical Examination · CSPIT, CHARUSAT</div></div>
+
+  <div class="scen-box">
+    <b>Scenario:</b> MediSlot, a multi-speciality clinic, takes appointments on the phone and writes them in a register. Two patients are often given the same doctor and time slot, patients cannot see their bookings, and the doctor list page is slow in the morning rush. Build a web platform where patients book and track appointments, doctors move patients through the visit, and frequently read data is served quickly without blocking the API.
+    <br><br>
+    <b>Data Entities</b> (use exactly these collection names):
+    <ul class="req-list">
+      <li><b>User</b>: name, email, password (hashed), phone, role (patient | doctor | admin)</li>
+      <li><b>Doctor</b>: name, specialization, consultationFee, isAvailable (Boolean)</li>
+      <li><b>Appointment</b>: appointmentNo, patientId (ref User), doctorId (ref Doctor), date, timeSlot, visitType (in-person | video), fee, status (booked | checked-in | in-consultation | completed | cancelled)</li>
+    </ul>
+    <div class="pillrow"><b>User Roles:</b> <span>Patient</span><span>Doctor</span><span>Admin</span></div>
+    <p class="note" style="margin:8px 0 0;">Rules used in Tasks 1 and 4: <b>fee = doctor's consultationFee</b>, or <b>80%</b> of it for a <code>video</code> visit (rounded to the nearest rupee). Example: ₹500 doctor, video visit = ₹400. Allowed time slots: <code>09:00, 09:30, 10:00, 10:30, 11:00, 11:30, 12:00, 12:30</code>.</p>
+  </div>
+
+  <h4>Mandatory Requirements</h4>
+  <ul class="req-list">
+    <li>React frontend with at least three distinct pages (Login, BookAppointment, MyAppointments) plus a lazy-loaded Doctor Panel.</li>
+    <li>Client-side routing: BookAppointment and MyAppointments must be protected routes; Doctor Panel requires role <code>doctor</code>.</li>
+    <li>A reusable <code>AppointmentCard</code> component that accepts props and renders appointment details.</li>
+    <li>Global auth state via useState / useContext or Zustand.</li>
+    <li>Express backend exposing at least 8 REST endpoints at <code>/api/v1/</code>, with JWT authentication and bcrypt password hashing.</li>
+    <li>All protected routes pass through a custom <code>authGuard</code> middleware; role-restricted routes also pass through <code>authorize(role)</code>; a global <code>requestLogger</code> is applied to every request.</li>
+    <li>MongoDB collections for User, Doctor, and Appointment with Mongoose schemas and schema-level validation (required, unique, enum, min/max, match).</li>
+    <li>Lazy-loaded route using <code>React.lazy</code> + <code>Suspense</code>, with evidence that it produces a separate bundle chunk.</li>
+    <li>In-memory caching with <code>node-cache</code> and asynchronous background work with a custom Node.js <code>EventEmitter</code>, both supported by measured evidence.</li>
+    <li>API call from React using fetch or Axios; display a loading state while data is fetched.</li>
+  </ul>
+
+  <!-- ---------------- TASK 1 ---------------- -->
+  <div class="task">
+    <span class="marks">4 Marks</span>
+    <h3>Task 1: React Component Architecture, Routing and State</h3>
+    <p class="map">Unit 1 · Practicals 1, 2 · CO1</p>
+    <p>Create the React frontend for MediSlot using Vite.</p>
+    <p>Create the following pages/components: <code>LoginPage</code>, <code>BookAppointmentPage</code>, <code>MyAppointmentsPage</code>, <code>DoctorPanel</code>, <code>AppointmentCard</code>, <code>NavBar</code>, <code>ProtectedRoute</code>. Place reusable components inside a suitable <code>/components</code> folder and pages inside <code>/pages</code>.</p>
+    <p>The <code>AppointmentCard</code> component must accept the props <code>appointmentNo</code>, <code>doctorName</code>, <code>date</code>, <code>timeSlot</code>, <code>visitType</code>, <code>status</code>, <code>fee</code>, and a callback prop <code>onCancel</code>. Display all seven values, with the date formatted as <code>DD/MM/YYYY</code>.</p>
+    <p>Inside <code>AppointmentCard</code>: (a) render the status as a coloured pill badge using a colour-map object (for example: blue = booked, teal = checked-in, orange = in-consultation, green = completed, grey = cancelled); (b) show a "VIDEO" tag only when <code>visitType</code> is <code>video</code>; (c) show a "Cancel" button only when <code>status</code> is <code>booked</code>, and call <code>onCancel(appointmentNo)</code> when clicked.</p>
+    <p>Configure React Router with the following routes and a <code>NavBar</code> that uses <code>Link</code> (no full-page reload):</p>
+    <table><tbody><tr><th>Route</th><th>Component</th></tr>
+      <tr><td><code>/</code></td><td>LoginPage</td></tr>
+      <tr><td><code>/book</code></td><td>BookAppointmentPage (protected)</td></tr>
+      <tr><td><code>/my-appointments</code></td><td>MyAppointmentsPage (protected)</td></tr>
+      <tr><td><code>/doctor</code></td><td>DoctorPanel (lazy-loaded, role <code>doctor</code> required: see Task 2)</td></tr>
+    </tbody></table>
+    <p>Implement an <code>AuthContext</code> holding <code>{ user, token, role }</code> plus <code>login()</code> and <code>logout()</code>. <code>ProtectedRoute</code> must redirect users without a token to <code>/</code>.</p>
+    <p>In <code>BookAppointmentPage</code>, build a form with controlled inputs (<code>useState</code>) for: doctor, date, time slot and visit type. Show a live <b>"Payable fee: ₹___"</b> that updates as the user changes the doctor or visit type, using the fee rule in the scenario. The payable fee must be <b>derived during render</b> from the selected doctor and visit type, not stored in a separate state variable.</p>
+    <div class="hint"><b>Hint:</b> keep <code>AppointmentCard</code> presentational: it receives data and an <code>onCancel</code> function but never calls the API itself. The doctor list (with fees) for the form can come from <code>GET /api/v1/doctors</code>.</div>
+  </div>
+
+  <!-- ---------------- TASK 2 ---------------- -->
+  <div class="task">
+    <span class="marks">4 Marks</span>
+    <h3>Task 2: API Consumption, Lazy Loading and Measured Performance</h3>
+    <p class="map">Units 1, 2 · Practicals 3, 6, 8 · CO1</p>
+    <p>Connect the React frontend to the Express API from Task 3 (backend base URL from a Vite environment variable such as <code>VITE_API_URL</code>).</p>
+    <p>In <code>MyAppointmentsPage</code>, retrieve the logged-in patient's appointments using <code>GET /api/v1/appointments/my</code> inside <code>useEffect()</code>, sending the token as <code>Authorization: Bearer &lt;token&gt;</code>. Maintain three states: <code>appointments</code>, <code>loading</code>, and <code>error</code>.</p>
+    <p>The page must: 1) show a loading indicator while the request is in progress; 2) show "Unable to load your appointments. Please try again." on failure; 3) render each appointment through <code>AppointmentCard</code>. If the server returns 401, call <code>logout()</code> and redirect to <code>/</code>. Appointment data must come from the API response, not be hardcoded.</p>
+    <p>Add two client-side filters that <b>combine</b> on the already-fetched array without a new API request: a status dropdown (All | booked | checked-in | in-consultation | completed | cancelled) and a visit-type dropdown (All | in-person | video).</p>
+    <p>Wire <code>onCancel</code> to <code>PATCH /api/v1/appointments/:id/cancel</code> and update that appointment in state from the response (no full re-fetch). Wire the <code>BookAppointmentPage</code> form to <code>POST /api/v1/appointments</code> and display the <code>appointmentNo</code> returned by the server, or the server's error message if the slot is already taken.</p>
+    <p>Load <code>DoctorPanel</code> with <code>React.lazy</code> + <code>Suspense</code> using a meaningful fallback (e.g. "Loading doctor tools…"). If the logged-in role is not <code>doctor</code>, redirect to <code>/my-appointments</code>. The panel only needs to show a heading and a placeholder for status updates.</p>
+    <p><b>Performance evidence:</b> (a) run <code>npm run build</code> before and after adding lazy loading and record the main JS bundle size in a two-row table in <code>README.md</code>; (b) screenshot the build output showing a separate chunk for <code>DoctorPanel</code>; (c) screenshot the DevTools Network tab (Slow 3G) showing that chunk downloads only when <code>/doctor</code> is opened.</p>
+    <div class="hint"><b>Hint:</b> <code>appointments.filter(a =&gt; (status==='All' || a.status===status) &amp;&amp; (type==='All' || a.visitType===type))</code>. Reset <code>loading</code> in a <code>finally</code> block.</div>
+  </div>
+
+  <!-- ---------------- TASK 3 ---------------- -->
+  <div class="task">
+    <span class="marks">4 Marks</span>
+    <h3>Task 3: Express REST API, Middleware Pipeline and JWT Authentication</h3>
+    <p class="map">Unit 3 · Practicals 4, 7 · CO2, CO6</p>
+    <p>Build the Express backend for MediSlot and implement the following REST endpoints:</p>
+    <table><tbody><tr><th>Method</th><th>Endpoint</th><th>Access</th><th>Purpose</th></tr>
+      <tr><td>POST</td><td><code>/api/v1/auth/register</code></td><td>Public</td><td>Register a patient (bcrypt hash, role always <code>patient</code>)</td></tr>
+      <tr><td>POST</td><td><code>/api/v1/auth/login</code></td><td>Public</td><td>Verify password, issue JWT containing <code>id</code> and <code>role</code> (expiry 1h)</td></tr>
+      <tr><td>GET</td><td><code>/api/v1/doctors</code></td><td>Public</td><td>List doctors with fees (cached in Task 5)</td></tr>
+      <tr><td>PATCH</td><td><code>/api/v1/doctors/:id</code></td><td>Doctor</td><td>Toggle <code>isAvailable</code> (cache invalidation in Task 5)</td></tr>
+      <tr><td>POST</td><td><code>/api/v1/appointments</code></td><td>Patient</td><td>Book an appointment</td></tr>
+      <tr><td>GET</td><td><code>/api/v1/appointments/my</code></td><td>Patient</td><td>List the logged-in patient's appointments</td></tr>
+      <tr><td>PATCH</td><td><code>/api/v1/appointments/:id/cancel</code></td><td>Owner only</td><td>Cancel own appointment (403 if not the owner)</td></tr>
+      <tr><td>PATCH</td><td><code>/api/v1/appointments/:id/status</code></td><td>Doctor</td><td>Move appointment to the next status</td></tr>
+    </tbody></table>
+    <p>Create the following middleware, each in its own file under <code>/middleware</code>:</p>
+    <ul class="req-list">
+      <li><code>requestLogger</code> (global): logs <code>[METHOD] [PATH] [STATUS] [RESPONSE-TIME ms]</code>, using <code>res.on('finish')</code> to capture the final status code.</li>
+      <li><code>authGuard</code>: verifies the Bearer JWT, attaches <code>req.user = { id, role }</code>, returns 401 if the token is missing, invalid or expired.</li>
+      <li><code>authorize(...roles)</code>: returns 403 if <code>req.user.role</code> is not allowed.</li>
+      <li><code>validateAppointment</code>: checks the POST body (doctorId is a valid ObjectId, date is a valid date that is not in the past, timeSlot is one of the allowed slots, visitType allowed) and returns 400 <b>before</b> any database call.</li>
+      <li>A 404 handler for unknown routes and a global error handler registered <b>last</b>, both returning structured JSON <code>{ success:false, message }</code> with no stack trace.</li>
+    </ul>
+    <p>Never return the password hash in any response. Use status codes 200, 201, 400, 401, 403, 404, 409 and 500 as applicable, and test with Postman or Thunder Client.</p>
+    <p>In <code>README.md</code>, state which level of the Richardson Maturity Model your API reaches and justify it in two lines.</p>
+    <div class="hint"><b>Hint:</b> <code>mongoose.isValidObjectId(id)</code> checks an id without a database call. Create the doctor login account by setting <code>role: 'doctor'</code> directly in MongoDB: the register endpoint must ignore any role sent by the client.</div>
+  </div>
+
+  <!-- ---------------- TASK 4 ---------------- -->
+  <div class="task">
+    <span class="marks">4 Marks</span>
+    <h3>Task 4: MongoDB + Mongoose Schema Design, Validation and Business Rules</h3>
+    <p class="map">Unit 3 · Practical 5 · CO2, CO3</p>
+    <p>Connect to MongoDB with Mongoose using <code>MONGO_URI</code> from <code>.env</code>. Create the following three schemas (use <code>{ timestamps: true }</code> on all three):</p>
+    <table><tbody><tr><th>Schema</th><th>Field Requirement</th></tr>
+      <tr><td>User</td><td>name required; email required, unique, lowercase; password required, <code>select: false</code>; phone must match a 10-digit pattern; role enum <code>patient | doctor | admin</code>, default 'patient'</td></tr>
+      <tr><td>Doctor</td><td>name required; specialization required; consultationFee required, min 100, max 5000; isAvailable Boolean, default true</td></tr>
+      <tr><td>Appointment</td><td>appointmentNo required, unique; patientId ref User, required; doctorId ref Doctor, required; date Date, required; timeSlot enum (the 8 allowed slots), required; visitType enum, default 'in-person'; fee min 0; status enum, default 'booked'</td></tr>
+    </tbody></table>
+    <p>Add a compound index on Appointment <code>{ doctorId: 1, date: 1, timeSlot: 1 }</code> and another on <code>{ patientId: 1, date: -1 }</code>. Seed at least 3 doctors (one with <code>isAvailable: false</code>) using Compass, mongosh or a seed script.</p>
+    <p><code>POST /api/v1/appointments</code> must: (a) return 400 if the doctor does not exist or is not available; (b) return <b>409</b> if the same doctor already has a non-cancelled appointment on the same date and time slot; (c) compute <code>fee</code> on the server using the scenario rule, ignoring any fee sent by the client; (d) generate a unique <code>appointmentNo</code> (e.g. <code>MS</code> + timestamp + random digits); (e) save and return 201.</p>
+    <p><code>PATCH /appointments/:id/cancel</code> is allowed only when status is <code>booked</code> (else 400); a cancelled slot can be booked again by another patient. <code>PATCH /appointments/:id/status</code> must move forward only, in the order <code>booked → checked-in → in-consultation → completed</code>; any backward or skipped move returns 400.</p>
+    <p><code>GET /api/v1/appointments/my</code> must filter by <code>req.user.id</code>, sort by date (newest first), and use <code>.populate('doctorId', 'name specialization')</code>.</p>
+    <p>Map database errors to meaningful JSON instead of exposing the raw Mongoose error: <code>ValidationError</code> → 400 with a list of messages; duplicate key (code 11000, e.g. email already registered) → 409; invalid ObjectId (<code>CastError</code>) → 400. Show at least one of these in the report.</p>
+    <div class="hint"><b>Hint:</b> the clash check is <code>Appointment.findOne({ doctorId, date, timeSlot, status: { $ne: 'cancelled' } })</code>. Store the date at midnight (UTC) so two bookings for the same day compare equal.</div>
+  </div>
+
+  <!-- ---------------- TASK 5 ---------------- -->
+  <div class="task">
+    <span class="marks">4 Marks</span>
+    <h3>Task 5: Caching, Event-Driven Asynchronous Processing and Scaling Analysis</h3>
+    <p class="map">Units 3, 4 · Practicals 9, 10 · CO4</p>
+    <p><b>(a) In-memory caching.</b> Cache the response of <code>GET /api/v1/doctors</code> with <code>node-cache</code> using a 60-second TTL. Add an <code>X-Cache</code> response header with value <code>MISS</code> (served from MongoDB) or <code>HIT</code> (served from cache). When a doctor calls <code>PATCH /api/v1/doctors/:id</code>, delete the cached key so the next GET is a MISS and shows the updated availability.</p>
+    <p><b>(b) Response-time evidence.</b> In Postman, record 3 MISS and 3 HIT response times for <code>GET /doctors</code>. Put them in a table in <code>README.md</code> with the average of each, and write one sentence interpreting the difference.</p>
+    <p><b>(c) Event-driven background work.</b> Create a custom class extending Node.js <code>EventEmitter</code> in <code>events/appointmentEvents.js</code> and export a single shared instance. After an appointment is saved in <code>POST /appointments</code>, emit <code>appointment-booked</code> with the appointmentNo, doctor name, date and time slot. In a separate file <code>listeners/reminderListener.js</code>, handle the event by simulating an SMS reminder that takes 2 seconds (<code>setTimeout</code> or an awaited delay), logging <code>[REMINDER] start</code> and <code>[REMINDER] done</code> with timestamps. Errors in the listener must be caught and logged, never crash the server.</p>
+    <p>The API must send its 201 response <b>without waiting</b> for the reminder. Provide console-log evidence where the requestLogger line for <code>POST /appointments</code> (with its response time) appears before <code>[REMINDER] done</code>.</p>
+    <p><b>(d) Scaling analysis.</b> In <code>README.md</code>, answer in 3–5 lines: MediSlot will run the backend as 3 instances behind a load balancer. What goes wrong with your <code>node-cache</code>, your in-process EventEmitter, and your slot-clash check when two patients book the same slot on different instances at the same moment? What would you replace or add for each? Relate your answer to stateless service design.</p>
+    <div class="hint"><b>Hint:</b> use one cache key such as <code>'doctors:all'</code> so invalidation is a single <code>cache.del()</code>. Register the listener once at server start (<code>require('./listeners/reminderListener')</code> in <code>server.js</code>).</div>
+  </div>
+
+  <h4>Submission Requirements</h4>
+  <p style="font-size:13px;">
+    </p><ul>
+      <li>Public GitHub repo <code>itue301-exam-[roll-number]-[batch]</code> containing <code>/frontend</code> and <code>/backend</code>, a <code>README.md</code> (run steps, Richardson level, bundle-size table, cache timing table, scaling analysis) and <code>.env.example</code>.</li>
+      <li>Submit a PDF <code>[RollNo]_SetB_Report.pdf</code> with these screenshots:
+        <ul>
+          <li>MyAppointmentsPage showing AppointmentCards with status badges and both filters</li>
+          <li>Postman showing <code>POST /api/v1/appointments</code> returning 201</li>
+          <li>Postman showing the 409 response for a double-booked slot</li>
+          <li>Build output with the separate DoctorPanel chunk and the Network tab under Slow 3G</li>
+          <li>Postman headers showing <code>X-Cache: MISS</code> then <code>HIT</code></li>
+          <li>console log showing the POST response logged before <code>[REMINDER] done</code></li>
+          <li>MongoDB Compass/Atlas showing a saved Appointment document.</li>
+        </ul>
+      </li>
+    </ul>
+  <p></p>
+  <div class="submit-box"><b>Final Submission (both required):</b> ① GitHub repository link + final commit SHA &nbsp;·&nbsp; ② <code>[RollNo]_SetB_Report.pdf</code>: submit both through the Google Form shared by faculty before the exam ends.</div>
+</div>
+
+
+</body></html>
