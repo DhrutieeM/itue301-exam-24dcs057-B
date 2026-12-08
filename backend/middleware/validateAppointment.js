@@ -1,18 +1,20 @@
 const mongoose = require('mongoose');
 const { allowedSlots } = require('../models/Appointment');
+const { normalizeUtcDate } = require('../utils/dateUtils');
 
 module.exports = (req, res, next) => {
   const { doctorId, date, timeSlot, visitType } = req.body;
   if (!mongoose.isValidObjectId(doctorId)) {
     return res.status(400).json({ success: false, message: 'doctorId must be a valid ObjectId' });
   }
-  const appointmentDate = new Date(date);
-  if (Number.isNaN(appointmentDate.getTime())) {
+  let appointmentDate;
+  try {
+    appointmentDate = normalizeUtcDate(date);
+  } catch (error) {
     return res.status(400).json({ success: false, message: 'Date is invalid' });
   }
-  const today = new Date();
-  today.setHours(0, 0, 0, 0);
-  appointmentDate.setHours(0, 0, 0, 0);
+  const now = new Date();
+  const today = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()));
   if (appointmentDate < today) {
     return res.status(400).json({ success: false, message: 'Date cannot be in the past' });
   }

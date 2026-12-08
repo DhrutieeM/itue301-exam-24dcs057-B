@@ -24,7 +24,7 @@ router.get('/', async (req, res, next) => {
   }
 });
 
-router.patch('/:id', authGuard, authorize('doctor', 'admin'), async (req, res, next) => {
+router.patch('/:id', authGuard, authorize('doctor'), async (req, res, next) => {
   try {
     const doctor = await Doctor.findById(req.params.id);
     if (!doctor) {
